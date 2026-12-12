@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { apiRequest } from '../api'
 
+import { BACKEND_URL } from '../config'
+
 const API_URL = '/products/products/'
-const BACKEND_URL = 'https://nexadesk-backend-waci.onrender.com'
 
 // Convert Django image paths into complete URLs.
 function getImageUrl(imagePath) {

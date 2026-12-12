@@ -1,7 +1,7 @@
-
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 
@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     "cloudinary_storage",
-        "cloudinary",
+    "cloudinary",
 
     "rest_framework",
     "corsheaders",
@@ -51,9 +51,6 @@ INSTALLED_APPS = [
     "products",
     "orders",
     "accounts",
-
-    
-    
 ]
 
 
@@ -91,11 +88,6 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-# Database - SQLite for local development.
-# We will configure PostgreSQL for production deployment later.
-
-import dj_database_url
-
 # Database configuration
 if os.getenv("DATABASE_URL"):
     DATABASES = {
@@ -112,7 +104,6 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
 
 
 # Password validation
@@ -224,6 +215,7 @@ if not DEBUG:
     }
 
     # Production HTTPS security
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

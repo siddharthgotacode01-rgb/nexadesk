@@ -1,5 +1,5 @@
 
-const API_BASE_URL = 'https://nexadesk-backend-waci.onrender.com/api'
+import { API_BASE_URL } from './config'
 const REFRESH_URL = `${API_BASE_URL}/token/refresh/`
 
 // Prevent multiple simultaneous requests from refreshing the token repeatedly.

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { apiRequest } from './api'
+import { API_BASE_URL } from './config'
 import Customers from './pages/customers'
 import Products from './pages/products'
 import Inventory from './pages/inventory'
@@ -7,7 +8,7 @@ import Orders from './pages/orders'
 import Analytics from './pages/analytics'
 import './App.css'
 
-const API_ROOT = 'https://nexadesk-backend-waci.onrender.com/api'
+const API_ROOT = API_BASE_URL
 const CUSTOMERS_API = '/customers/customers/'
 const PRODUCTS_API = '/products/products/'
 const ORDERS_API = '/orders/orders/'
