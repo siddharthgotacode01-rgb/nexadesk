@@ -1,4 +1,3 @@
-
 from django.db import models
 from customers.models import Customer
 from products.models import Product
@@ -8,15 +7,20 @@ from django.conf import settings
 class Order(models.Model):
 
     owner = models.ForeignKey(
-    settings.AUTH_USER_MODEL,
-    on_delete=models.CASCADE,
-    related_name='orders'
-)
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='orders'
+    )
 
     STATUS_CHOICES = [
         ('Pending', 'Pending'),
         ('Processing', 'Processing'),
         ('Completed', 'Completed'),
+    ]
+
+    PAYMENT_STATUS_CHOICES = [
+        ('Unpaid', 'Unpaid'),
+        ('Paid', 'Paid'),
     ]
 
     customer = models.ForeignKey(
@@ -42,6 +46,24 @@ class Order(models.Model):
         max_length=20,
         choices=STATUS_CHOICES,
         default='Pending'
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS_CHOICES,
+        default='Unpaid'
+    )
+
+    payment_method = models.CharField(
+        max_length=30,
+        blank=True,
+        default=''
+    )
+
+    transaction_id = models.CharField(
+        max_length=64,
+        blank=True,
+        default=''
     )
 
     created_at = models.DateTimeField(

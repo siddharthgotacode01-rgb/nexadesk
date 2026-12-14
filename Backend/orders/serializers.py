@@ -1,4 +1,3 @@
-
 from rest_framework import serializers
 from .models import Order
 
@@ -31,11 +30,17 @@ class OrderSerializer(serializers.ModelSerializer):
             'quantity',
             'total',
             'status',
+            'payment_status',
+            'payment_method',
+            'transaction_id',
             'created_at',
         ]
 
         read_only_fields = [
             'id',
             'total',
+            'payment_status',
+            'payment_method',
+            'transaction_id',
             'created_at',
         ]

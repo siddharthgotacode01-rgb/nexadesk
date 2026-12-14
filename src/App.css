@@ -1541,3 +1541,76 @@ th {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- NexaPay Sandbox Checkout Modal ---------- */
+.checkout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.checkout-modal {
+  width: 100%;
+  max-width: 430px;
+  padding: 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+}
+
+.checkout-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.checkout-header h3 {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.checkout-amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.checkout-amount span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.checkout-amount h2 {
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+  font-size: 22px;
+}
+
+.checkout-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.checkout-modal select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+}

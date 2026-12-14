@@ -1,6 +1,8 @@
+import uuid
 from django.db import transaction
 
 from rest_framework import viewsets, status
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
@@ -31,13 +33,11 @@ class OrderViewSet(viewsets.ModelViewSet):
             product_data = serializer.validated_data['product']
             quantity = serializer.validated_data['quantity']
 
-            # Verify customer ownership
             if customer.owner_id != request.user.id:
                 raise ValidationError(
                     'Customer does not belong to your account.'
                 )
 
-            # Retrieve only a product owned by this user
             try:
                 product = Product.objects.select_for_update().get(
                     pk=product_data.pk,
@@ -48,17 +48,14 @@ class OrderViewSet(viewsets.ModelViewSet):
                     'Product does not belong to your account.'
                 )
 
-            # Check available stock
             if product.stock < quantity:
                 raise ValidationError(
                     'Not enough stock available.'
                 )
 
-            # Deduct stock
             product.stock -= quantity
             product.save(update_fields=['stock'])
 
-            # Create order with automatic ownership
             serializer.save(
                 owner=request.user,
                 total=product.price * quantity
@@ -99,3 +96,41 @@ class OrderViewSet(viewsets.ModelViewSet):
             product.save(update_fields=['stock'])
 
             instance.delete()
+
+    @action(detail=True, methods=['post'], url_path='process-payment')
+    def process_payment(self, request, pk=None):
+        order = self.get_object()
+
+        if order.payment_status == 'Paid':
+            return Response(
+                {'detail': 'This order has already been paid.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        method = request.data.get('payment_method', 'UPI')
+        if method not in ('UPI', 'Card', 'Netbanking'):
+            return Response(
+                {'detail': 'Select a valid payment method (UPI, Card, or Netbanking).'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        reference = str(request.data.get('reference', '')).strip()
+        if not reference:
+            return Response(
+                {'detail': 'Please enter your UPI ID, card number, or bank selection.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        order.payment_status = 'Paid'
+        order.payment_method = method
+        order.transaction_id = f"TXN-{uuid.uuid4().hex[:10].upper()}"
+        order.status = 'Completed'
+        order.save(update_fields=[
+            'payment_status',
+            'payment_method',
+            'transaction_id',
+            'status',
+        ])
+
+        serializer = self.get_serializer(order)
+        return Response(serializer.data, status=status.HTTP_200_OK)
