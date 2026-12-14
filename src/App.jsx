@@ -160,7 +160,7 @@ function AuthScreen({ onAuthenticated }) {
                     </p>
                 </div>
 
-                {error && <p className="error-message" role="alert">{error}</p>}
+                {error && <p className="auth-error" role="alert">{error}</p>}
                 {message && <p className="auth-success" role="status">{message}</p>}
 
                 <form className="auth-form" onSubmit={handleSubmit}>
@@ -405,7 +405,7 @@ function App() {
                         <span />
                     </button>
                     <div>
-                        <p className="welcome">Welcome back 👋</p>
+                        <p className="welcome">Welcome back</p>
                         <h1>{activePage}</h1>
                     </div>
                     <button type="button" className="date-button">
@@ -431,7 +431,7 @@ function App() {
                         {dashboardLoading ? (
                             <p>Loading dashboard data...</p>
                         ) : dashboardError ? (
-                            <p className="error-message" role="alert">{dashboardError}</p>
+                            <p className="auth-error" role="alert">{dashboardError}</p>
                         ) : (
                             <>
                                 <section className="stats-grid">
