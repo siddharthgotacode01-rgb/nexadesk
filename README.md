@@ -1,166 +1,61 @@
-
 # NexaDesk
 
-A full-stack business management dashboard designed to help small businesses manage customers, products, inventory, and orders from one place.
+A full-stack multi-tenant business management platform built with React and Django REST Framework, enabling small businesses to manage customers, product catalogs, inventory levels, and order workflows from a single workspace.
+
+**Live Application:** [https://siddharthgotacode01-rgb.github.io/nexadesk/](https://siddharthgotacode01-rgb.github.io/nexadesk/)
+
+---
 
 ## Overview
 
-NexaDesk is a business management application built using React and Django REST Framework. It provides a centralized dashboard for managing business operations, tracking inventory, processing orders, and monitoring performance.
+NexaDesk provides a centralized operational dashboard with strict per-user data isolation. Each authenticated business owner manages their own isolated workspace of customers, products, media assets, and orders, backed by a cloud PostgreSQL database and CDN-hosted product imagery.
 
-## Features
-
-- **Dashboard:** Overview of business activity and key metrics.
-- **Customer Management:** Create, view, update, and delete customer records.
-- **Product Management:** Manage products, prices, categories, stock, and images.
-- **Inventory Management:** Monitor stock levels and update inventory.
-- **Order Management:** Create, track, update, and delete orders.
-- **Automatic Stock Management:** Deduct inventory when orders are created and restore stock when orders are deleted.
-- **Analytics:** View revenue, order statistics, and product performance.
-- **REST API:** Backend API built with Django REST Framework.
-- **Automated Testing:** Backend API tests using Django REST Framework's APITestCase.
-
-## Tech Stack
+## Architecture & Tech Stack
 
 ### Frontend
-- React
-- Vite
-- JavaScript
-- CSS
+- **React & Vite:** Single-page application with client-side routing and responsive dashboard layouts.
+- **Authentication Client:** JWT token management with automatic access-token refresh interceptors.
+- **Hosting:** Deployed via GitHub Pages with automated CI/CD.
 
 ### Backend
-- Python
-- Django
-- Django REST Framework
+- **Python & Django (6.1.2) + Django REST Framework:** Modular REST API organized into `accounts`, `customers`, `products`, and `orders` apps.
+- **Authentication & Security:** Stateless JWT authentication (`djangorestframework-simplejwt`), strict CORS/CSRF origin allowlisting, and HTTPS security headers.
+- **Media Storage:** Custom Django 6+ storage backend (`CloudinaryMediaStorage`) integrating the official Cloudinary Python SDK for cloud image uploads and CDN delivery.
+- **Hosting:** Deployed on Railway using Gunicorn and WhiteNoise.
 
 ### Database
-- SQLite (development)
+- **Production:** PostgreSQL hosted on Neon (`dj-database-url` with SSL and connection pooling).
+- **Development:** SQLite.
 
-### Tools
-- Git
-- GitHub
-- VS Code
+---
+
+## Key Features
+
+- **Multi-Tenant Workspace Isolation:** All customer, product, and order queries are scoped to the authenticated owner (`request.user`), with per-owner unique SKU constraints.
+- **JWT Authentication Flow:** User registration, login, token verification, and silent token refresh.
+- **Customer Management:** Full CRUD operations for customer contact and account records.
+- **Product & Media Management:** Manage product pricing, categories, descriptions, SKUs, and cloud-hosted product images via Cloudinary.
+- **Automated Inventory & Order Lifecycle:** Automatically deducts product stock when orders are placed, validates available inventory prior to checkout, and restores stock if orders are canceled or deleted.
+- **Business Analytics:** Real-time dashboard metrics tracking revenue, order volume, and inventory health.
+
+---
 
 ## Project Structure
 
 ```text
 nexadesk/
-│
 ├── Backend/
-│   ├── config/
-│   ├── customers/
-│   ├── products/
-│   ├── orders/
+│   ├── accounts/          # User registration & profile endpoints
+│   ├── config/            # Project settings, URLs, WSGI/ASGI configuration
+│   ├── customers/         # Customer models, serializers, and viewsets
+│   ├── orders/            # Order processing and stock adjustment logic
+│   ├── products/          # Product catalog, validation, and custom Cloudinary storage
 │   ├── manage.py
 │   └── requirements.txt
-│
 ├── src/
-│   ├── pages/
+│   ├── pages/             # Dashboard, Customers, Products, Inventory, Orders, Analytics
 │   ├── App.jsx
 │   └── main.jsx
-│
 ├── public/
 ├── package.json
-├── vite.config.js
-└── README.md
-```
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/customers/` | List customers |
-| POST | `/api/customers/` | Create customer |
-| GET | `/api/products/` | List products |
-| POST | `/api/products/` | Create product |
-| GET | `/api/orders/` | List orders |
-| POST | `/api/orders/` | Create order |
-
-The APIs also support relevant update and delete operations.
-
-## Automated Tests
-
-The backend includes automated tests for:
-
-- Product creation and validation.
-- Customer creation and validation.
-- Order creation and stock deduction.
-- Order deletion and stock restoration.
-- Invalid quantities and insufficient inventory.
-
-Current test suite: **12 passing tests**.
-
-Run the tests:
-
-```bash
-python manage.py test
-```
-
-## Local Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/siddharthgotacode01-rgb/nexadesk.git
-cd nexadesk
-```
-
-### 2. Install frontend dependencies
-
-```bash
-npm install
-```
-
-### 3. Start the frontend
-
-```bash
-npm run dev
-```
-
-### 4. Set up the backend
-
-Open a separate terminal:
-
-```bash
-cd Backend
-python -m venv venv
-```
-
-Activate the virtual environment on Windows:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Apply database migrations
-
-```bash
-python manage.py migrate
-```
-
-### 6. Start Django
-
-```bash
-python manage.py runserver
-```
-
-The backend runs at:
-
-`http://127.0.0.1:8000/`
-
-The frontend and backend must both be running during local development.
-
-## Project Status
-
-NexaDesk is an actively developed portfolio project. New features, improvements, testing, and deployment configurations are being added.
-
-## Author
-
-**Siddharth**
-
-GitHub: [@siddharthgotacode01-rgb](https://github.com/siddharthgotacb)
+└── vite.config.js
