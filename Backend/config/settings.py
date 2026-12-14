@@ -1,9 +1,10 @@
 import os
 from pathlib import Path
 
+import cloudinary
 import dj_database_url
-from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -41,7 +42,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    "cloudinary_storage",
     "cloudinary",
 
     "rest_framework",
@@ -193,9 +193,9 @@ REST_FRAMEWORK = {
 
 # Cloudinary configuration
 CLOUDINARY_STORAGE = {
-    "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
-    "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
-    "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
+    "CLOUD_NAME": (os.getenv("CLOUDINARY_CLOUD_NAME") or "").strip(),
+    "API_KEY": (os.getenv("CLOUDINARY_API_KEY") or "").strip(),
+    "API_SECRET": (os.getenv("CLOUDINARY_API_SECRET") or "").strip(),
     "SECURE": True,
 }
 
@@ -210,8 +210,15 @@ if not DEBUG:
             "Cloudinary credentials are missing."
         )
 
+    cloudinary.config(
+        cloud_name=CLOUDINARY_STORAGE["CLOUD_NAME"],
+        api_key=CLOUDINARY_STORAGE["API_KEY"],
+        api_secret=CLOUDINARY_STORAGE["API_SECRET"],
+        secure=True,
+    )
+
     STORAGES["default"] = {
-        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+        "BACKEND": "products.storage.CloudinaryMediaStorage",
     }
 
     # Production HTTPS security
